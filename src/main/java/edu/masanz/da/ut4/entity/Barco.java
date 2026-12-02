@@ -1,5 +1,6 @@
 package edu.masanz.da.ut4.entity;
 
+import edu.masanz.da.ut4.Main;
 import edu.masanz.da.ut4.util.Util;
 
 import java.util.Random;
@@ -108,12 +109,21 @@ public class Barco {
 
     @Override
     public String toString() {
-        return this.color + "Barco{" +
-                "fila: \"" + fila + "\"" +
-                ", columna: \"" + columna + "\"" +
-                ", esVertical: \"" + vertical + "\"" +
-                ", longitud: \"" + longitud + "\"" +
-                ", vidas: \"" + vidas + "\"" +
-                '}' + Util.RESET;
+        return String .format("%s[%d, %d] en %s MIDE %d y tiene %d VIDAS%S",
+                color,
+                fila, columna, vertical?"VERTICAL":"HORIZONTAL", longitud, vidas,
+                Util.RESET);
+//        return this.color + "Barco{" +
+//                "fila: \"" + fila + "\"" +
+//                ", columna: \"" + columna + "\"" +
+//                ", esVertical: \"" + vertical + "\"" +
+//                ", longitud: \"" + longitud + "\"" +
+//                ", vidas: \"" + vidas + "\"" +
+//                '}' + Util.RESET;
+    }
+
+    public static void main(String[] args) {
+        Barco barco = new Barco();
+        System.out.println(barco);
     }
 }
